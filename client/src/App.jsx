@@ -60,11 +60,10 @@ function Contact() {
   async function submitMessage(event){
     event.preventDefault();setSending(true);setStatus(null)
     try{
-      const apiUrl=import.meta.env.VITE_API_URL || ''
-      const response=await fetch(`${apiUrl}/api/contact`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(form)})
+      const response=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'4536323c-11af-4fdd-b33b-b491ddec9c3a',subject:'Portfolio contact message',...form})})
       const data=await response.json()
-      if(!response.ok)throw new Error(data.message || 'Could not send your message.')
-      setStatus({type:'success',message:data.message});setForm({name:'',email:'',message:''})
+      if(!data.success)throw new Error(data.message || 'Could not send your message.')
+      setStatus({type:'success',message:'Thanks! Your message has been sent.'});setForm({name:'',email:'',message:''})
     }catch(error){setStatus({type:'error',message:error.message || 'Could not connect to the server. Please email me directly.'})}
     finally{setSending(false)}
   }
